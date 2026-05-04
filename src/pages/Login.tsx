@@ -28,7 +28,7 @@ export default function Login() {
       try {
         const userRes = await authService.getMe();
         setAuth(userRes, token);
-        navigate('/');
+        navigate('/dashboard');
       } catch (err) {
         setError('Failed to fetch user profile');
         useAuthStore.getState().logout();
@@ -98,7 +98,7 @@ export default function Login() {
 
       {/* Form Section */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-gray-50/50">
-        <div className="max-w-md w-full space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+        <div className="max-w-md w-full space-y-8 rounded-3xl border border-white/70 bg-white/80 p-7 shadow-xl shadow-zinc-200/60 backdrop-blur-sm animate-in fade-in slide-in-from-bottom-4 duration-700">
           <div className="text-center lg:text-left">
             <h2 className="text-3xl font-bold tracking-tight text-gray-900">
               Sign in to platform
@@ -177,7 +177,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loginMutation.isPending}
-              className="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-purple-600 text-white rounded-xl text-sm font-bold hover:bg-purple-700 focus:ring-4 focus:ring-purple-100 transition-all shadow-lg shadow-purple-200 disabled:opacity-70 group"
+              className="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-purple-600 text-white rounded-xl text-sm font-bold hover:bg-purple-700 focus:ring-4 focus:ring-purple-100 transition-all shadow-lg shadow-purple-200 disabled:opacity-70 group hover-lift"
             >
               {loginMutation.isPending ? (
                 <Loader2 className="w-5 h-5 animate-spin" />

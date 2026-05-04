@@ -4,13 +4,10 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 import { knowledgeService, type KnowledgeDocument } from '../services/knowledge';
 import {
-  LayoutDashboard,
   BookOpen,
   LogOut,
   Plus,
   FileText,
-  Link as LinkIcon,
-  Upload,
   Loader2,
   CheckCircle2,
   AlertCircle,

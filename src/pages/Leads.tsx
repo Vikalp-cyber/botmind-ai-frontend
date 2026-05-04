@@ -4,7 +4,6 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 import { leadsService, type Lead } from '../services/leads';
 import {
-  LayoutDashboard,
   MessageSquare,
   BookOpen,
   Users,
@@ -15,7 +14,6 @@ import {
   Phone,
   User,
   AlertCircle,
-  Database,
   Activity,
   Zap,
   Webhook,

@@ -9,7 +9,6 @@ import {
   MessageSquare,
   Settings,
   Users,
-  Webhook,
   Zap,
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
@@ -67,9 +66,6 @@ function NavItem({
   );
 }
 
-const placeholderNavClass =
-  'group relative flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm text-zinc-400 opacity-70 pointer-events-none cursor-not-allowed';
-
 function AppSidebar() {
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
@@ -93,32 +89,14 @@ function AppSidebar() {
 
       <nav className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-6" aria-label="Main">
         <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">Main menu</p>
-        <NavItem to="/" end icon={Activity} label="Usage Summary" />
-        <NavItem to="/history" icon={MessageSquare} label="Chat History" />
-        <NavItem to="/knowledge" icon={BookOpen} label="Knowledge Base" />
-        <NavItem to="/leads" icon={Users} label="Leads" />
+        <NavItem to="/dashboard" end icon={Activity} label="Dashboard" />
+        <NavItem to="/dashboard/knowledge-base" icon={BookOpen} label="Knowledge Base" />
+        <NavItem to="/dashboard/history" icon={MessageSquare} label="Chat History" />
+        <NavItem to="/dashboard/leads" icon={Users} label="Leads" />
 
         <p className="mb-2 mt-6 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">Configuration</p>
-        <NavItem to="/keys" icon={Key} label="API Keys" />
-        <NavItem to="/webhooks" icon={Webhook} label="Webhooks" />
-
-        <p className="mb-2 mt-6 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">System</p>
-        <span className={placeholderNavClass} title="Coming soon">
-          <div className="flex min-w-0 flex-1 items-center gap-3 pl-1">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-100/80 text-zinc-400">
-              <Users className="h-[18px] w-[18px]" />
-            </span>
-            <span className="truncate font-medium">Team</span>
-          </div>
-        </span>
-        <span className={placeholderNavClass} title="Coming soon">
-          <div className="flex min-w-0 flex-1 items-center gap-3 pl-1">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-100/80 text-zinc-400">
-              <Settings className="h-[18px] w-[18px]" />
-            </span>
-            <span className="truncate font-medium">Settings</span>
-          </div>
-        </span>
+        <NavItem to="/dashboard/api-keys" icon={Key} label="API Keys" />
+        <NavItem to="/dashboard/settings" icon={Settings} label="Settings" />
       </nav>
 
       <div className="shrink-0 border-t border-zinc-100 p-4">

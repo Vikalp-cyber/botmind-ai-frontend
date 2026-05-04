@@ -4,7 +4,6 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 import { keysService, type APIKey } from '../services/keys';
 import {
-  LayoutDashboard,
   MessageSquare,
   BookOpen,
   Users,
@@ -259,7 +258,9 @@ export default function APIKeys() {
                           </div>
                           <div className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-tighter">
                             <Clock className="w-3 h-3" />
-                            <span>Issued: {new Date(key.created_at).toLocaleDateString()}</span>
+                            <span>
+                              Issued: {key.created_at ? new Date(key.created_at).toLocaleDateString() : 'Recently'}
+                            </span>
                           </div>
                         </div>
 

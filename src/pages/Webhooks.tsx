@@ -4,7 +4,6 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 import { webhooksService, type WebhookEndpoint } from '../services/webhooks';
 import {
-  LayoutDashboard,
   MessageSquare,
   BookOpen,
   Users,

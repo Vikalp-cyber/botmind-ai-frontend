@@ -37,6 +37,28 @@ body {
   .animate-slide-up {
     animation: slideUp 0.5s ease-out forwards;
   }
+
+  .animate-float {
+    animation: floatY 5s ease-in-out infinite;
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 35px -16px rgb(24 24 27 / 0.3);
+  }
+
+  .soft-ring {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.3), 0 10px 30px -20px rgb(170 59 255 / 0.35);
+  }
   
   @keyframes fadeIn {
     from { opacity: 0; }
@@ -46,6 +68,17 @@ body {
   @keyframes slideUp {
     from { transform: translateY(20px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
   }
 
   /* Custom Scrollbar */
