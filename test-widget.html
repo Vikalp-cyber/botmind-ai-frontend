@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widget Test Page</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 50px;
+            background-color: #f0f2f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h1 { color: #1a1a1a; }
+        p { color: #4a4a4a; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Host Website</h1>
+        <p>This page demonstrates the Botmind AI Chatbot Widget integration.</p>
+        <p>The widget should appear in the bottom-right corner of the screen.</p>
+        <p>It uses Shadow DOM to ensure its styles don't bleed into this page, and vice versa.</p>
+    </div>
+
+    <!-- Botmind AI Widget -->
+    <script 
+        src="./dist-widget/widget.js" 
+        data-api-key="test_key_123"
+        data-api-url="http://localhost:8000"
+    ></script>
+</body>
+</html>
