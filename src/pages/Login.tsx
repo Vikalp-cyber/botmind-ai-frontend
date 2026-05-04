@@ -12,7 +12,7 @@ export default function Login() {
     password: '',
   });
   const [error, setError] = useState<string | null>(null);
-  
+
   const navigate = useNavigate();
   const setAuth = useAuthStore((state) => state.setAuth);
 
@@ -24,7 +24,7 @@ export default function Login() {
     onSuccess: async (data) => {
       const token = data.access_token || data.token;
       useAuthStore.getState().setAuth({} as any, token);
-      
+
       try {
         const userRes = await authService.getMe();
         setAuth(userRes, token);
@@ -75,7 +75,7 @@ export default function Login() {
             <p className="text-lg text-purple-100 max-w-lg leading-relaxed">
               Join thousands of teams scaling their operations with our state-of-the-art AI dashboard and ingestion engine.
             </p>
-            
+
             <div className="grid grid-cols-2 gap-6 pt-8">
               <div className="p-4 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10">
                 <ShieldCheck className="w-6 h-6 mb-3 text-purple-300" />
@@ -206,7 +206,7 @@ export default function Login() {
 function AlertCircle({ className }: { className?: string }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
     </svg>
   );
 }

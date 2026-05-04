@@ -3,19 +3,19 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 import { webhooksService, type WebhookEndpoint } from '../services/webhooks';
-import { 
-  LayoutDashboard, 
-  MessageSquare, 
-  BookOpen, 
-  Users, 
-  Key, 
-  Webhook, 
-  LogOut, 
-  Plus, 
-  Send, 
-  CheckCircle2, 
-  AlertCircle, 
-  Loader2, 
+import {
+  LayoutDashboard,
+  MessageSquare,
+  BookOpen,
+  Users,
+  Key,
+  Webhook,
+  LogOut,
+  Plus,
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
   ExternalLink,
   Globe,
   Lock,
@@ -32,7 +32,7 @@ export default function Webhooks() {
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  
+
   const [provider, setProvider] = useState('custom');
   const [url, setUrl] = useState('');
   const [secret, setSecret] = useState('');
@@ -93,7 +93,7 @@ export default function Webhooks() {
             <span className="font-bold text-xl tracking-tight text-gray-900">Botmind AI</span>
           </div>
         </div>
-        
+
         <div className="flex-1 py-8 flex flex-col gap-1 px-4 overflow-y-auto">
           <p className="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Main Menu</p>
           <Link to="/" className="group flex items-center justify-between px-3 py-2.5 text-gray-500 hover:bg-gray-50 hover:text-gray-900 rounded-xl transition-all">
@@ -189,7 +189,7 @@ export default function Webhooks() {
             <div className="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-sm animate-slide-up">
               <div className="flex items-center gap-3 mb-10">
                 <div className="w-10 h-10 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600">
-                   <Plus className="w-6 h-6" />
+                  <Plus className="w-6 h-6" />
                 </div>
                 <h2 className="text-xl font-bold text-gray-900 tracking-tight">Register New Endpoint</h2>
               </div>
@@ -233,7 +233,7 @@ export default function Webhooks() {
                       Endpoint Destination
                     </label>
                     <div className="relative group">
-                       <Terminal className="w-4 h-4 absolute left-5 top-1/2 -translate-y-1/2 text-gray-300 group-focus-within:text-primary transition-colors" />
+                      <Terminal className="w-4 h-4 absolute left-5 top-1/2 -translate-y-1/2 text-gray-300 group-focus-within:text-primary transition-colors" />
                       <input
                         type="url"
                         placeholder="https://hooks.example.com/..."
@@ -280,8 +280,8 @@ export default function Webhooks() {
                   <h2 className="text-xl font-bold text-gray-900">Operational Endpoints</h2>
                   <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">Active event delivery pipelines</p>
                 </div>
-                <button 
-                  onClick={() => refetch()} 
+                <button
+                  onClick={() => refetch()}
                   className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-100 rounded-xl text-xs font-bold text-gray-500 hover:text-primary hover:border-primary transition-all shadow-sm"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
@@ -308,8 +308,8 @@ export default function Webhooks() {
                     </div>
                   ) : (
                     endpoints?.map((ep: WebhookEndpoint, idx) => (
-                      <div 
-                        key={ep.id} 
+                      <div
+                        key={ep.id}
                         className="p-10 hover:bg-gray-50/50 transition-all duration-300 group animate-slide-up"
                         style={{ animationDelay: `${idx * 0.05}s` }}
                       >
@@ -329,7 +329,7 @@ export default function Webhooks() {
                               </code>
                             </div>
                           </div>
-                          
+
                           <div className="flex items-center gap-3">
                             <button
                               onClick={() => testMutation.mutate()}

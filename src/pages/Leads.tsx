@@ -3,17 +3,17 @@ import { useQuery } from '@tanstack/react-query';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 import { leadsService, type Lead } from '../services/leads';
-import { 
-  LayoutDashboard, 
-  MessageSquare, 
-  BookOpen, 
-  Users, 
-  LogOut, 
-  Search, 
+import {
+  LayoutDashboard,
+  MessageSquare,
+  BookOpen,
+  Users,
+  LogOut,
+  Search,
   Key,
-  Mail, 
-  Phone, 
-  User, 
+  Mail,
+  Phone,
+  User,
   AlertCircle,
   Database,
   Activity,
@@ -29,7 +29,7 @@ import {
 export default function Leads() {
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
-  
+
   const [page, setPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
   const [tagFilter, setTagFilter] = useState<string>('all');
@@ -45,12 +45,12 @@ export default function Leads() {
   });
 
   const filteredLeads = leadsData?.items.filter(lead => {
-    const matchesSearch = 
+    const matchesSearch =
       (lead.name?.toLowerCase().includes(searchQuery.toLowerCase()) || false) ||
       (lead.email?.toLowerCase().includes(searchQuery.toLowerCase()) || false);
-    
+
     const matchesTag = tagFilter === 'all' || lead.tag.toLowerCase() === tagFilter.toLowerCase();
-    
+
     return matchesSearch && matchesTag;
   }) || [];
 
@@ -75,7 +75,7 @@ export default function Leads() {
             <span className="font-bold text-xl tracking-tight text-gray-900">Botmind AI</span>
           </div>
         </div>
-        
+
         <div className="flex-1 py-8 flex flex-col gap-1 px-4 overflow-y-auto">
           <p className="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Main Menu</p>
           <Link to="/" className="group flex items-center justify-between px-3 py-2.5 text-gray-500 hover:bg-gray-50 hover:text-gray-900 rounded-xl transition-all">
@@ -165,7 +165,7 @@ export default function Leads() {
                 <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">Leads & Prospects</h1>
                 <p className="text-gray-500 font-medium">Manage and qualify prospects captured by your AI widgets.</p>
               </div>
-              
+
               <div className="flex flex-col sm:flex-row items-center gap-4">
                 <div className="relative group w-full sm:w-80">
                   <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors" />
@@ -177,20 +177,19 @@ export default function Leads() {
                     onChange={(e) => setSearchQuery(e.target.value)}
                   />
                 </div>
-                
+
                 <div className="flex items-center bg-white border border-gray-100 rounded-2xl p-1.5 shadow-sm">
                   <div className="px-3 text-gray-300">
                     <Filter className="w-3.5 h-3.5" />
                   </div>
                   {(['all', 'hot', 'warm', 'cold'] as const).map((tag) => (
-                    <button 
+                    <button
                       key={tag}
                       onClick={() => setTagFilter(tag)}
-                      className={`px-4 py-1.5 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all ${
-                        tagFilter === tag 
-                          ? 'bg-gray-900 text-white shadow-lg shadow-gray-200' 
+                      className={`px-4 py-1.5 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all ${tagFilter === tag
+                          ? 'bg-gray-900 text-white shadow-lg shadow-gray-200'
                           : 'text-gray-400 hover:text-gray-900'
-                      }`}
+                        }`}
                     >
                       {tag}
                     </button>
@@ -254,8 +253,8 @@ export default function Leads() {
                       </tr>
                     ) : (
                       filteredLeads.map((lead: Lead, idx) => (
-                        <tr 
-                          key={lead.id} 
+                        <tr
+                          key={lead.id}
                           className="group hover:bg-gray-50/50 transition-all duration-300 animate-slide-up"
                           style={{ animationDelay: `${idx * 0.05}s` }}
                         >

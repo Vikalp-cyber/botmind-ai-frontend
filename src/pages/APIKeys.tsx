@@ -3,17 +3,17 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 import { keysService, type APIKey } from '../services/keys';
-import { 
-  LayoutDashboard, 
-  MessageSquare, 
-  BookOpen, 
-  Users, 
-  Key, 
-  LogOut, 
-  Plus, 
-  Copy, 
-  Check, 
-  Shield, 
+import {
+  LayoutDashboard,
+  MessageSquare,
+  BookOpen,
+  Users,
+  Key,
+  LogOut,
+  Plus,
+  Copy,
+  Check,
+  Shield,
   AlertTriangle,
   Loader2,
   Trash2,
@@ -31,7 +31,7 @@ export default function APIKeys() {
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  
+
   const [newKeyName, setNewKeyName] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showKeyId, setShowKeyId] = useState<string | null>(null);
@@ -80,7 +80,7 @@ export default function APIKeys() {
             <span className="font-bold text-xl tracking-tight text-gray-900">Botmind AI</span>
           </div>
         </div>
-        
+
         <div className="flex-1 py-8 flex flex-col gap-1 px-4 overflow-y-auto">
           <p className="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Main Menu</p>
           <Link to="/" className="group flex items-center justify-between px-3 py-2.5 text-gray-500 hover:bg-gray-50 hover:text-gray-900 rounded-xl transition-all">
@@ -176,7 +176,7 @@ export default function APIKeys() {
             <div className="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-sm animate-slide-up">
               <div className="flex items-center gap-3 mb-8">
                 <div className="w-10 h-10 bg-purple-50 rounded-2xl flex items-center justify-center text-primary">
-                   <Plus className="w-6 h-6" />
+                  <Plus className="w-6 h-6" />
                 </div>
                 <h2 className="text-xl font-bold text-gray-900 tracking-tight">Generate New API Key</h2>
               </div>
@@ -246,8 +246,8 @@ export default function APIKeys() {
                   </div>
                 ) : (
                   keys?.map((key: APIKey, idx) => (
-                    <div 
-                      key={key.id} 
+                    <div
+                      key={key.id}
                       className="p-10 hover:bg-gray-50/50 transition-all duration-300 animate-slide-up"
                       style={{ animationDelay: `${idx * 0.05}s` }}
                     >
@@ -262,14 +262,14 @@ export default function APIKeys() {
                             <span>Issued: {new Date(key.created_at).toLocaleDateString()}</span>
                           </div>
                         </div>
-                        
+
                         <div className="flex-1 flex flex-col sm:flex-row items-center gap-4">
                           <div className="flex-1 w-full bg-gray-50 border border-gray-100 rounded-[1.25rem] px-5 py-3.5 flex items-center justify-between group transition-all hover:border-purple-200">
                             <code className="text-sm text-gray-500 font-mono tracking-wider overflow-hidden">
                               {showKeyId === key.id ? (key.raw_key || '••••••••••••••••') : '••••••••••••••••••••••••••••••••'}
                             </code>
                             <div className="flex items-center gap-2 ml-4">
-                              <button 
+                              <button
                                 onClick={() => setShowKeyId(showKeyId === key.id ? null : key.id)}
                                 className="p-2 text-gray-400 hover:text-primary hover:bg-white rounded-xl transition-all shadow-sm"
                                 title={showKeyId === key.id ? "Conceal" : "Reveal"}
@@ -277,7 +277,7 @@ export default function APIKeys() {
                                 {showKeyId === key.id ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                               </button>
                               {key.raw_key && (
-                                <button 
+                                <button
                                   onClick={() => handleCopy(key.id, key.raw_key!)}
                                   className="p-2 text-gray-400 hover:text-primary hover:bg-white rounded-xl transition-all shadow-sm"
                                   title="Copy"

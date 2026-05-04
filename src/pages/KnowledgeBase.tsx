@@ -3,17 +3,17 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 import { knowledgeService, type KnowledgeDocument } from '../services/knowledge';
-import { 
-  LayoutDashboard, 
-  BookOpen, 
-  LogOut, 
-  Plus, 
-  FileText, 
-  Link as LinkIcon, 
-  Upload, 
-  Loader2, 
-  CheckCircle2, 
-  AlertCircle, 
+import {
+  LayoutDashboard,
+  BookOpen,
+  LogOut,
+  Plus,
+  FileText,
+  Link as LinkIcon,
+  Upload,
+  Loader2,
+  CheckCircle2,
+  AlertCircle,
   Database,
   MessageSquare,
   Users,
@@ -34,7 +34,7 @@ export default function KnowledgeBase() {
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  
+
   const [activeTab, setActiveTab] = useState<IngestType>('text');
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
@@ -112,7 +112,7 @@ export default function KnowledgeBase() {
             <span className="font-bold text-xl tracking-tight text-gray-900">Botmind AI</span>
           </div>
         </div>
-        
+
         <div className="flex-1 py-8 flex flex-col gap-1 px-4 overflow-y-auto">
           <p className="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Main Menu</p>
           <Link to="/" className="group flex items-center justify-between px-3 py-2.5 text-gray-500 hover:bg-gray-50 hover:text-gray-900 rounded-xl transition-all">
@@ -215,27 +215,24 @@ export default function KnowledgeBase() {
               <div className="flex border-b border-gray-50 p-2 gap-1">
                 <button
                   onClick={() => setActiveTab('text')}
-                  className={`flex-1 py-3.5 text-xs font-bold uppercase tracking-widest transition-all rounded-2xl flex items-center justify-center gap-3 ${
-                    activeTab === 'text' ? 'text-primary bg-purple-50 shadow-sm' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50/50'
-                  }`}
+                  className={`flex-1 py-3.5 text-xs font-bold uppercase tracking-widest transition-all rounded-2xl flex items-center justify-center gap-3 ${activeTab === 'text' ? 'text-primary bg-purple-50 shadow-sm' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50/50'
+                    }`}
                 >
                   <FileText className="w-4 h-4" />
                   Text Content
                 </button>
                 <button
                   onClick={() => setActiveTab('url')}
-                  className={`flex-1 py-3.5 text-xs font-bold uppercase tracking-widest transition-all rounded-2xl flex items-center justify-center gap-3 ${
-                    activeTab === 'url' ? 'text-primary bg-purple-50 shadow-sm' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50/50'
-                  }`}
+                  className={`flex-1 py-3.5 text-xs font-bold uppercase tracking-widest transition-all rounded-2xl flex items-center justify-center gap-3 ${activeTab === 'url' ? 'text-primary bg-purple-50 shadow-sm' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50/50'
+                    }`}
                 >
                   <Globe className="w-4 h-4" />
                   Web URL
                 </button>
                 <button
                   onClick={() => setActiveTab('file')}
-                  className={`flex-1 py-3.5 text-xs font-bold uppercase tracking-widest transition-all rounded-2xl flex items-center justify-center gap-3 ${
-                    activeTab === 'file' ? 'text-primary bg-purple-50 shadow-sm' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50/50'
-                  }`}
+                  className={`flex-1 py-3.5 text-xs font-bold uppercase tracking-widest transition-all rounded-2xl flex items-center justify-center gap-3 ${activeTab === 'file' ? 'text-primary bg-purple-50 shadow-sm' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50/50'
+                    }`}
                 >
                   <FileUp className="w-4 h-4" />
                   File Upload
@@ -345,8 +342,8 @@ export default function KnowledgeBase() {
                   <h2 className="text-xl font-bold text-gray-900">Ingested Intelligence</h2>
                   <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">Active documents powering your AI</p>
                 </div>
-                <button 
-                  onClick={() => refetchDocs()} 
+                <button
+                  onClick={() => refetchDocs()}
                   className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-100 rounded-xl text-xs font-bold text-gray-500 hover:text-primary hover:border-primary transition-all shadow-sm"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
@@ -402,9 +399,8 @@ export default function KnowledgeBase() {
                           <tr key={doc.id} className="group hover:bg-gray-50/50 transition-all duration-300">
                             <td className="px-10 py-6">
                               <div className="flex items-center gap-4">
-                                <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
-                                  doc.source_type === 'file' ? 'bg-blue-50 text-blue-600' : doc.source_type === 'url' ? 'bg-green-50 text-green-600' : 'bg-purple-50 text-purple-600'
-                                } group-hover:scale-110`}>
+                                <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${doc.source_type === 'file' ? 'bg-blue-50 text-blue-600' : doc.source_type === 'url' ? 'bg-green-50 text-green-600' : 'bg-purple-50 text-purple-600'
+                                  } group-hover:scale-110`}>
                                   {doc.source_type === 'file' ? <FileUp className="w-5 h-5" /> : doc.source_type === 'url' ? <Globe className="w-5 h-5" /> : <FileText className="w-5 h-5" />}
                                 </div>
                                 <span className="text-sm font-bold text-gray-900 tracking-tight">{doc.title}</span>
@@ -417,9 +413,8 @@ export default function KnowledgeBase() {
                             </td>
                             <td className="px-10 py-6">
                               <div className="flex items-center gap-2.5">
-                                <div className={`w-2.5 h-2.5 rounded-full shadow-sm ${
-                                  (doc.status === 'completed' || doc.status === 'active') ? 'bg-green-500' : doc.status === 'processing' ? 'bg-blue-500 animate-pulse' : 'bg-gray-300'
-                                }`}></div>
+                                <div className={`w-2.5 h-2.5 rounded-full shadow-sm ${(doc.status === 'completed' || doc.status === 'active') ? 'bg-green-500' : doc.status === 'processing' ? 'bg-blue-500 animate-pulse' : 'bg-gray-300'
+                                  }`}></div>
                                 <span className="text-xs font-bold text-gray-700 capitalize tracking-tight">{doc.status}</span>
                               </div>
                             </td>

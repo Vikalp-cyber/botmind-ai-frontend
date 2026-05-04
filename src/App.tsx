@@ -16,15 +16,15 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route 
-          path="/login" 
-          element={isAuthenticated ? <Navigate to="/" replace /> : <Login />} 
+        <Route
+          path="/login"
+          element={isAuthenticated ? <Navigate to="/" replace /> : <Login />}
         />
-        <Route 
-          path="/signup" 
-          element={isAuthenticated ? <Navigate to="/" replace /> : <Signup />} 
+        <Route
+          path="/signup"
+          element={isAuthenticated ? <Navigate to="/" replace /> : <Signup />}
         />
-        
+
         {/* Protected Routes */}
         <Route element={<ProtectedRoute />}>
           <Route path="/" element={<Dashboard />} />
@@ -34,7 +34,7 @@ function App() {
           <Route path="/keys" element={<APIKeys />} />
           <Route path="/webhooks" element={<Webhooks />} />
         </Route>
-        
+
         {/* Catch all */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

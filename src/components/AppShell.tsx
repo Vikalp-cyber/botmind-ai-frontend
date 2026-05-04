@@ -42,27 +42,24 @@ function NavItem({
       {({ isActive }) => (
         <>
           <span
-            className={`absolute left-0 top-1/2 h-8 w-1 -translate-y-1/2 rounded-full transition-all duration-200 ${
-              isActive ? 'bg-primary opacity-100' : 'bg-primary opacity-0 group-hover:opacity-40'
-            }`}
+            className={`absolute left-0 top-1/2 h-8 w-1 -translate-y-1/2 rounded-full transition-all duration-200 ${isActive ? 'bg-primary opacity-100' : 'bg-primary opacity-0 group-hover:opacity-40'
+              }`}
             aria-hidden
           />
           <div className="flex min-w-0 flex-1 items-center gap-3 pl-1">
             <span
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 ${
-                isActive
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 ${isActive
                   ? 'bg-white text-primary shadow-sm ring-1 ring-primary/10'
                   : 'bg-zinc-100/80 text-zinc-500 group-hover:bg-white group-hover:text-zinc-800 group-hover:shadow-sm'
-              }`}
+                }`}
             >
               <Icon className="h-[18px] w-[18px]" />
             </span>
             <span className={`truncate ${isActive ? 'font-semibold' : 'font-medium'}`}>{label}</span>
           </div>
           <ChevronRight
-            className={`h-4 w-4 shrink-0 transition-all duration-200 ${
-              isActive ? 'translate-x-0 text-primary/70 opacity-100' : 'text-zinc-300 opacity-0 group-hover:translate-x-0.5 group-hover:opacity-100'
-            }`}
+            className={`h-4 w-4 shrink-0 transition-all duration-200 ${isActive ? 'translate-x-0 text-primary/70 opacity-100' : 'text-zinc-300 opacity-0 group-hover:translate-x-0.5 group-hover:opacity-100'
+              }`}
           />
         </>
       )}

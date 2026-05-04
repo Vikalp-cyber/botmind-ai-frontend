@@ -14,7 +14,7 @@ export default function Signup() {
     password: '',
   });
   const [error, setError] = useState<string | null>(null);
-  
+
   const navigate = useNavigate();
   const setAuth = useAuthStore((state) => state.setAuth);
 
@@ -77,7 +77,7 @@ export default function Signup() {
             <p className="text-lg text-purple-100 max-w-lg leading-relaxed">
               Create your workspace in seconds and unlock the full power of AI-driven business intelligence.
             </p>
-            
+
             <div className="space-y-4 pt-8">
               <div className="flex items-center gap-4 p-4 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10">
                 <div className="w-10 h-10 rounded-full bg-purple-500/30 flex items-center justify-center">
@@ -245,7 +245,7 @@ export default function Signup() {
 function AlertCircle({ className }: { className?: string }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
     </svg>
   );
 }
